@@ -142,7 +142,7 @@ class Companion(
             // The wake gate only exists to save compute during true silence: energy is
             // cheap and permissive, where a model VAD costs inference per frame and
             // parks quiet speech. The threshold sits well below audible speech.
-            val gate = if (config.wakeWord.vadGate) EnergyVad(ENERGY_FLOOR_RMS) else null
+            val gate = null
             val detector = WakeWordDetector(bus, predictor, config.wakeWord, stateMachine::isArmed, gate, log, scope)
             detector.start(ports.audioInput.frames)
             stopFns += detector::stop
